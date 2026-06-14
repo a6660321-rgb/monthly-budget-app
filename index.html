@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="月預算" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>月預算記帳</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p id="todayLabel" class="eyebrow"></p>
+          <h1>月預算</h1>
+        </div>
+        <div class="month-switcher">
+          <select id="monthSelect" aria-label="選擇月份"></select>
+          <button id="currentMonthButton" type="button">本月</button>
+        </div>
+      </header>
+
+      <section class="summary" aria-label="本月預算摘要">
+        <div class="balance-row">
+          <div>
+            <span class="label">可用餘額</span>
+            <strong id="balanceAmount" class="balance-amount">NT$0</strong>
+          </div>
+          <div class="spent-pill">
+            <span>已花費</span>
+            <b id="spentAmount">NT$0</b>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="spentProgress" class="progress-fill"></div>
+        </div>
+        <div class="budget-editor">
+          <label for="budgetInput">每月預算</label>
+          <div class="money-input">
+            <span>NT$</span>
+            <input id="budgetInput" type="number" min="0" step="1" inputmode="numeric" />
+          </div>
+          <button id="saveBudgetButton" type="button">儲存</button>
+        </div>
+      </section>
+
+      <form id="transactionForm" class="entry-panel" autocomplete="off">
+        <div class="form-head">
+          <h2>新增消費</h2>
+          <span id="selectedMonthLabel"></span>
+        </div>
+        <label>
+          項目
+          <input id="nameInput" name="name" type="text" placeholder="晚餐、咖啡、交通" required />
+        </label>
+        <div class="two-col">
+          <label>
+            金額
+            <input id="amountInput" name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="300" required />
+          </label>
+          <label>
+            付款
+            <select id="methodInput" name="method" aria-label="付款">
+              <option value="現金">現金</option>
+              <option value="信用卡A">信用卡A</option>
+              <option value="信用卡B">信用卡B</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          日期
+          <input id="dateInput" name="date" type="date" required />
+        </label>
+        <button class="primary-action" type="submit">記一筆</button>
+      </form>
+
+      <section class="method-section" aria-label="付款方式統計">
+        <div class="section-title">
+          <h2>付款統計</h2>
+          <span id="methodTotalLabel">NT$0</span>
+        </div>
+        <div id="methodStats" class="method-list"></div>
+      </section>
+
+      <section class="transaction-section" aria-label="消費明細">
+        <div class="section-title">
+          <h2>明細</h2>
+          <span id="transactionCount">0 筆</span>
+        </div>
+        <div id="transactionList" class="transaction-list"></div>
+      </section>
+
+      <section class="closing-section" aria-label="月結紀錄">
+        <div class="section-title">
+          <h2>月結</h2>
+          <span>每月 1 號自動重算</span>
+        </div>
+        <div id="monthlyClosings" class="closing-list"></div>
+      </section>
+    </main>
+
+    <template id="methodTemplate">
+      <div class="method-row">
+        <div>
+          <strong></strong>
+          <span></span>
+        </div>
+        <b></b>
+      </div>
+    </template>
+
+    <template id="transactionTemplate">
+      <article class="transaction-item">
+        <div>
+          <strong></strong>
+          <span></span>
+        </div>
+        <div class="transaction-right">
+          <b></b>
+          <button type="button" aria-label="刪除這筆消費">刪除</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
